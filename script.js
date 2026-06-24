@@ -1,62 +1,59 @@
-// BANK TOGGLE
-const bankingBtn = document.getElementById("bankingBtn");
-const bankDetails = document.getElementById("bankDetails");
+ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
-if (bankingBtn) {
-  bankingBtn.addEventListener("click", () => {
-    bankDetails.style.display =
-      bankDetails.style.display === "block" ? "none" : "block";
-  });
-}
+import {
+    getFirestore,
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+ 
+const firebaseConfig = {
+  apiKey: "AIzaSyCysy1-JgrjbXeZp3hlVyoHm0VEcYXaQKg",
+  authDomain: "yehulu-b52b0.firebaseapp.com",
+  projectId: "yehulu-b52b0",
+  storageBucket: "yehulu-b52b0.firebasestorage.app",
+  messagingSenderId: "105730618580",
+  appId: "1:105730618580:web:413a05fdfebecf6c423741",
+  measurementId: "G-JRNQ5C9PHK"
+};
 
-// SHARE BUTTON
-const shareBtn = document.querySelector(".share-btn");
 
-if (shareBtn) {
-  shareBtn.addEventListener("click", async () => {
-    const name = shareBtn.dataset.name;
-    const phone = shareBtn.dataset.phone;
-    const website = shareBtn.dataset.website;
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-    const text = `Name: ${name}\nPhone: ${phone}\nWebsite: ${website}`;
+const params = new URLSearchParams(window.location.search);
+const employeeId = params.get("id");
 
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: name,
-          text: text,
-        });
-      } catch (err) {}
-    } else {
-      alert(text);
+async function loadEmployee() {
+
+    const docRef = doc(db, "employees", employeeId);
+    const docSnap = await getDoc(docRef);
+
+    if (!docSnap.exists()) {
+        document.body.innerHTML =
+            "<h1 style='text-align:center'>Employee Not Found</h1>";
+        return;
     }
-  });
+
+    const data = docSnap.data();
+ 
+
+
+    document.getElementById("name").textContent =
+        data.name;
+
+    document.getElementById("position").textContent =
+        data.position;
+
+    document.getElementById("phone").textContent =
+        data.phone;
+
+     
+
+ console.log("Profile Image:", data.profileImage);
+
+document.getElementById("profileImage").src = data.profileImage;
+    
+
 }
 
-// PROFILE MODAL
-const profilePhoto = document.getElementById("profilePhoto");
-const profileModal = document.getElementById("profileModal");
-const profileModalImg = document.getElementById("profileModalImg");
-const closeProfile = document.getElementById("closeProfile");
-
-if (profilePhoto) {
-  profilePhoto.addEventListener("click", () => {
-    profileModal.style.display = "flex";
-    profileModalImg.src = profilePhoto.dataset.img;
-  });
-}
-
-if (closeProfile) {
-  closeProfile.addEventListener("click", () => {
-    profileModal.style.display = "none";
-  });
-}
-
-// CLICK PORTFOLIO
-const carousel = document.getElementById("clickableCarousel");
-
-if (carousel) {
-  carousel.addEventListener("click", () => {
-    window.open(carousel.dataset.link, "_blank");
-  });
-}
+loadEmployee();
