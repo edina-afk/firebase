@@ -19,12 +19,14 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-   
+    
+let employeeId = window.location.hash.substring(1);
 
-const hash = window.location.hash;
-
-const employeeId = hash.replace("#", "");
-
+ 
+if (!employeeId) {
+    employeeId = "biruk";
+}
+ 
 async function loadEmployee() {
 
     const docRef = doc(db, "employees", employeeId);
@@ -46,3 +48,11 @@ async function loadEmployee() {
 }
 
 loadEmployee();
+ 
+window.addEventListener("hashchange", () => {
+
+    employeeId = window.location.hash.substring(1);
+
+    loadEmployee();
+
+});
