@@ -42,9 +42,17 @@ async function loadEmployee() {
 
     document.getElementById("name").textContent = data.name;
     document.getElementById("position").textContent = data.position;
-    document.getElementById("phone").textContent = data.phone;
+   const phoneElement = document.getElementById("phone");
 
+phoneElement.innerHTML = `
+    <img src="https://img.icons8.com/ios-filled/50/26e07f/phone.png" alt="Phone">
+    <span>${data.phone}</span>
+`;
+
+phoneElement.href = `tel:${data.phone}`;
+   if (data.profileImage) {
     document.getElementById("profileImage").src = data.profileImage;
+}
 }
 
 loadEmployee();
