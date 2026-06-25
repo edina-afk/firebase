@@ -19,9 +19,11 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+   
 
-const params = new URLSearchParams(window.location.search);
-const employeeId = params.get("id");
+const hash = window.location.hash;
+
+const employeeId = hash.replace("#", "");
 
 async function loadEmployee() {
 
@@ -35,25 +37,12 @@ async function loadEmployee() {
     }
 
     const data = docSnap.data();
- 
 
+    document.getElementById("name").textContent = data.name;
+    document.getElementById("position").textContent = data.position;
+    document.getElementById("phone").textContent = data.phone;
 
-    document.getElementById("name").textContent =
-        data.name;
-
-    document.getElementById("position").textContent =
-        data.position;
-
-    document.getElementById("phone").textContent =
-        data.phone;
-
-     
-
- console.log("Profile Image:", data.profileImage);
-
-document.getElementById("profileImage").src = data.profileImage;
-    
-
+    document.getElementById("profileImage").src = data.profileImage;
 }
 
 loadEmployee();
